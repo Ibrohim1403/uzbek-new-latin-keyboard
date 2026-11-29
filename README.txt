@@ -1,53 +1,74 @@
-﻿UZNLAT — Yangi o'zbek lotin alifbosi uchun Windows klaviaturasi (Ö Ğ Ş Ç)
-==========================================================================
+# ⌨️ UZNLAT — Windows uchun yangi o'zbek lotin alifbosi klaviaturasi
 
-JOYLASHUV (QWERTY asosida, qolgan barcha tugmalar o'z joyida)
+**Ö · Ğ · Ş · Ç** harflarini Windows'da har birini bitta tugma bilan yozing.
 
-  Tugma   Oddiy   Shift   AltGr   AltGr+Shift
-  W        ş       Ş       w       W
-  C        ç       Ç       c       C
-  [        ö       Ö       [       {
-  ]        ğ       Ğ       ]       }
-  '        ʼ       "       '       "
-           (tutuq,
-            U+02BC)
+Klaviatura Windows'dagi boshqa klaviaturalar (US, Russian va h.k.) qatorida turadi va ular bilan birga **Alt+Shift** orqali almashadi.
 
-  Caps Lock yoqilganda ş, ç, ö, ğ ham katta harf beradi.
-  Ctrl+C, Ctrl+W va boshqa qisqa yo'llar o'zgarmaydi.
-  AltGr = o'ng Alt (yoki Ctrl+Alt).
+> **Muallif:** Rustamov Ibrohim · **Versiya:** 1.0
 
+---
 
-O'RNATUVCHINI YIG'ISH (bir marta, Windows kompyuterida)
+## ✨ Imkoniyatlari
 
-  1. Microsoft Keyboard Layout Creator (MSKLC) 1.4 ni o'rnating.
-     Windows 10/11 da u .NET Framework 3.5 ni talab qilishi mumkin
-     (Windows o'zi o'rnatishni taklif qiladi).
-  2. MSKLC da:  File > Load Existing Keyboard > uznlat.klc
-  3. Project > Validate Layout  (xatolik chiqmasligi kerak)
-  4. Project > Test Keyboard Layout  (ö ğ ş ç ʼ ni sinab ko'ring)
-  5. Project > Build DLL and Setup Package
-     Hosil bo'lgan papkada setup.exe va qo'shimcha fayllar bo'ladi.
-     BUTUN papkani flesh-diskka ko'chiring.
+- QWERTY asosida: qolgan barcha tugmalar o'z joyida.
+- **Caps Lock** yoqilganda `ş`, `ç`, `ö`, `ğ` ham katta harf beradi.
+- **Ctrl+C, Ctrl+V, Ctrl+A** va boshqa qisqa yo'llar o'zgarmaydi.
+- `w` va `c` harflari o'ng Alt (AltGr) orqali saqlangan (Wi-Fi, WhatsApp, CPU uchun).
+- Tutuq belgisi alohida tugmada (`'`), Unicode **U+02BC**.
 
+## 🔤 Harflar joylashuvi
 
-FOYDALANUVCHI KOMPYUTERIGA O'RNATISH
+| Tugma | Oddiy | Shift | AltGr | AltGr + Shift |
+|:-----:|:-----:|:-----:|:-----:|:-------------:|
+| **W** | ş | Ş | w | W |
+| **C** | ç | Ç | c | C |
+| **[** | ö | Ö | [ | { |
+| **]** | ğ | Ğ | ] | } |
+| **'** | ʼ *(tutuq)* | " | ' | |
 
-  1. Flesh-diskdagi setup.exe ni ishga tushiring.
-  2. Windows "Windows protected your PC" (SmartScreen) chiqarsa:
-     "More info" > "Run anyway". (Imzolanmagan o'rnatuvchilar uchun
-     bu normal holat.)
-  3. O'rnatish tugagach kompyuterni qayta ishga tushiring.
-  4. Klaviatura tilda "UZB" nomi bilan chiqadi va Alt+Shift (yoki
-     Win+Space) orqali boshqa tillar bilan birga almashadi.
+> **AltGr** = o'ng Alt (yoki Ctrl+Alt).
 
-  Agar Alt+Shift ishlamasa:
-  Sozlamalar > Vaqt va til > Yozish > Qo'shimcha klaviatura sozlamalari >
-  "Til paneli tez tugmalari" bo'limida Alt+Shift tanlang.
+## 📥 O'rnatish
 
+1. [**Releases**](../../releases) bo'limidan oxirgi `uznlat.zip` faylini yuklab oling.
+2. Zipni oching (o'ng tugma → **Extract All**).
+3. Chiqqan papkadagi `setup` faylini o'ng tugma bilan bosing → **Run as administrator**.
+4. Windows *"Windows protected your PC"* desa: **More info → Run anyway**.
+   *(O'rnatuvchi raqamli imzosiz bo'lgani uchun bu ogohlantirish chiqadi.)*
+5. O'rnatish tugagach kompyuterni **qayta yoqing**.
+6. **Alt+Shift** (yoki **Win+Space**) bilan **UZB** tiliga o'ting.
 
-XAVFSIZLIK
+Agar **Alt+Shift** ishlamasa: *Settings → Time & language → Typing → Advanced keyboard settings → Language bar options → Advanced Key Settings* bo'limida Alt+Shift ni tanlang.
 
-  Faqat ishonchli manbadan tarqating. Telegramda "yangi o'zbek alifbosi
-  klaviaturasi" nomi bilan zararli .APK fayllar tarqatilayotgani haqida
-  ogohlantirishlar bor. O'rnatuvchining SHA-256 qiymatini e'lon qiling,
-  foydalanuvchilar uni tekshira olsin.
+## 🔐 Yuklab olingan faylni tekshirish
+
+Har bir release tavsifida `uznlat.zip` ning **SHA-256** kodi yozilgan. Faylingiz o'zgarmaganini tekshirish uchun PowerShell'da:
+
+```powershell
+Get-FileHash .\uznlat.zip
+```
+
+Chiqqan **Hash** qiymati release'dagi kod bilan **bir xil** bo'lishi kerak. Farq qilsa, faylni ishlatmang.
+
+## 🛠 O'zingiz yig'ish (dasturchilar uchun)
+
+Manba fayli: [`uznlat.klc`](uznlat.klc)
+
+1. **Microsoft Keyboard Layout Creator (MSKLC) 1.4** ni o'rnating. Windows 10/11 da u **.NET Framework 3.5** ni talab qilishi mumkin.
+2. MSKLC da: **File → Open Source File...** → `uznlat.klc`.
+3. **Project → Validate Layout**. Faqat bitta ogohlantirish chiqadi (tutuq belgisi U+02BC kod sahifasi 1254 da yo'q), bu normal holat.
+4. **Project → Test Keyboard Layout**: `ö ğ ş ç ʼ` ni sinab ko'ring.
+5. **Project → Build DLL and Setup Package**. Hosil bo'lgan papkada `setup.exe` va qo'shimcha fayllar bo'ladi. Papkani **butunlay** zip qiling.
+
+## 🗑 O'chirish
+
+Odatda: *Settings → Apps → Installed apps* ro'yxatidan **Uzbek (New Latin: Ö Ğ Ş Ç)** ni toping va **Uninstall** bosing.
+
+## ⚠️ Eslatmalar
+
+- Juda eski, Unicode'ni qo'llamaydigan dasturlarda `ʼ` belgisi `?` bo'lib ko'rinishi mumkin. Zamonaviy dasturlarda (Word, brauzer, Telegram va h.k.) muammo yo'q.
+- **Faqat ishonchli manbadan oling.** Telegramda "yangi alifbo klaviaturasi" nomi bilan zararli `.APK` fayllar tarqatilayotgani haqida ogohlantirishlar bor. Bu klaviatura **faqat Windows** uchun.
+
+---
+
+<sub>Muallif: Rustamov Ibrohim</sub>
